@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tong Duy Nam, Game Designer</title>
+<meta name="description" content="Portfolio of Tong Duy Nam, a game designer with a Unity background. Mobile games made at Funita Game Studio, and Dice And Fight, a dice roguelike in development.">
+<meta property="og:title" content="Tong Duy Nam, Game Designer">
+<meta property="og:description" content="Mobile games made at Funita Game Studio, and Dice And Fight, a dice roguelike in development.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nomidevc.github.io/">
+<meta property="og:image" content="https://nomidevc.github.io/img/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/BeVietnamPro-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="fonts/BeVietnamPro-Bold.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="fonts/BeVietnamPro-ExtraBold.ttf" as="font" type="font/ttf" crossorigin>
+<style>
+@font-face{font-family:"Be Vietnam Pro";src:url(fonts/BeVietnamPro-Regular.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Be Vietnam Pro";src:url(fonts/BeVietnamPro-Bold.ttf) format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:"Be Vietnam Pro";src:url(fonts/BeVietnamPro-ExtraBold.ttf) format("truetype");font-weight:800;font-display:swap}
+:root{
+  --ink:#1c1613; --soft:#5a504a; --orange:#ff6b2c; --grass:#83d62f; --torch:#ffc23d;
+  --night:#20253a; --night-2:#30374f; --pale:#eceef6; --dim:#b4bbd0;
+  --bone:#f4ecd9; --attack:#b3262f; --defence:#2a5ea6; --heal:#23734b;
+  color-scheme:light;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:400 1.0625rem/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(3rem,7vw,6rem) max(1.25rem,calc((100vw - 1180px)/2))}
+h1,h2,h3{margin:0;line-height:1.12;text-wrap:balance}
+h1,h2{font-weight:800;letter-spacing:-.035em}
+h1{font-size:clamp(2.7rem,6.2vw,4.9rem)}
+h2{font-size:clamp(2.1rem,4.8vw,3.5rem)}
+h3{font-size:clamp(1.3rem,2.3vw,1.65rem);font-weight:700;letter-spacing:-.02em}
+p{margin:0;max-width:62ch}
+h3+p{margin-top:.7rem}
+p+p{margin-top:.8rem}
+a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:6px}
+img,video{display:block;width:100%;height:auto;border-radius:14px;background:#0002}
+figure{margin:0}
+figcaption{margin-top:.6rem;font-weight:700}
+
+/* Hero */
+.hero{background:var(--orange);padding-top:1.4rem}
+.lang{display:flex;justify-content:flex-end;gap:.3rem;margin-bottom:clamp(1.4rem,3.5vw,2.8rem)}
+.lang button{border:0;border-radius:99px;background:none;color:var(--ink);font:inherit;font-weight:700;padding:0 1.1rem;min-height:44px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);color:#fff}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(1.8rem,5vw,4rem);align-items:center}
+.lead{font-size:1.22rem;line-height:1.5;margin-top:1.2rem;max-width:34ch}
+.links{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.7rem 0 0;padding:0;list-style:none}
+.links a{display:inline-flex;align-items:center;min-height:46px;padding:0 1.2rem;border-radius:99px;border:2px solid var(--ink);font-weight:700;text-decoration:none}
+.links li:first-child a,.links a:hover{background:var(--ink);color:#fff}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{position:relative;display:block;color:#fff;overflow:hidden;border-radius:14px}
+.tile img,.tile video{aspect-ratio:16/9;object-fit:cover;transition:transform .35s}
+.tile:hover img,.tile:hover video{transform:scale(1.03)}
+.tile span{position:absolute;left:10px;bottom:10px;background:var(--ink);border-radius:8px;padding:.3rem .7rem;font-weight:700;font-size:.95rem;line-height:1.35}
+
+/* Projects */
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:1rem clamp(1.8rem,5vw,4rem);align-items:end;margin-bottom:clamp(1.8rem,4vw,3rem)}
+.state{color:var(--soft);font-weight:700}
+.studio .head{margin:0;align-items:start}
+.studio{padding-bottom:0}
+.grass{background:var(--grass)}
+.grass .state{color:#2c4a08}
+.row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(1.4rem,5vw,4rem);align-items:center}
+.row.flip{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}
+.row.flip>:first-child{order:2}
+.row+.row,.three+.row,.row+.three,.loop+.row{margin-top:clamp(2.2rem,5vw,4rem)}
+.loop{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.8rem,3.5vw,2.8rem) clamp(1.2rem,2.5vw,2rem)}
+.loop figcaption{font-weight:400}
+.loop figcaption b{display:block}
+.loop>div{align-self:center;padding-inline:clamp(0rem,2vw,1.5rem)}
+.toys{margin:clamp(2.6rem,5vw,4rem) 0 1.4rem}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.2rem,2.5vw,2rem)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.more{padding-top:0}
+.more h2{margin-bottom:1.6rem}
+.more .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.6rem,4vw,3rem)}
+.more .state{margin:.3rem 0 .7rem;font-size:.98rem}
+
+/* Dice And Fight */
+.night{background:var(--night);color:var(--pale)}
+.night p{color:var(--dim)}
+.night .state{color:var(--torch)}
+.night :focus-visible{outline-color:var(--torch)}
+.play{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(1.6rem,5vw,4rem);margin:clamp(2.4rem,5vw,4rem) 0;align-items:center}
+.net{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:420px}
+.face{aspect-ratio:1;border:0;border-bottom:7px solid var(--kind);border-radius:12px;background:var(--bone);color:var(--ink);font:inherit;text-align:left;padding:.6rem .7rem;cursor:pointer;display:flex;flex-direction:column;transition:transform .15s}
+.face:hover{transform:translateY(-2px)}
+.face[data-slot="0"]{grid-area:1/2}.face[data-slot="1"]{grid-area:2/1}.face[data-slot="2"]{grid-area:2/2}
+.face[data-slot="3"]{grid-area:2/3}.face[data-slot="4"]{grid-area:3/2}.face[data-slot="5"]{grid-area:4/2}
+.face[data-type=Attack]{--kind:var(--attack)}.face[data-type=Defence]{--kind:var(--defence)}.face[data-type=Heal]{--kind:var(--heal)}
+.face b{font-size:1.06rem;line-height:1.2}
+.face .mod{font-size:.86rem;line-height:1.3;color:#574f43}
+.face .plus{margin-top:auto;font-weight:800;font-size:1.45rem;line-height:1;color:var(--kind)}
+.face[aria-pressed=true]{box-shadow:0 0 0 4px var(--torch)}
+.face.near{box-shadow:0 0 0 3px rgba(255,194,61,.5)}
+.face.hit{box-shadow:0 0 0 5px var(--orange)}
+.score{display:flex;align-items:baseline;gap:.7rem;flex-wrap:wrap;margin-top:1.5rem}
+.score strong{font-size:3.6rem;font-weight:800;line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.meter{height:12px;border-radius:6px;background:var(--night-2);margin:.8rem 0 1.1rem;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--torch);transform-origin:left;transition:transform .3s}
+#info{min-height:4.9em}
+.buttons{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1rem}
+.btn{border:0;border-radius:99px;padding:0 1.4rem;min-height:48px;font:700 1rem/1.2 "Be Vietnam Pro",system-ui,sans-serif;cursor:pointer;background:var(--torch);color:var(--ink)}
+.btn.quiet{background:var(--night-2);color:var(--pale)}
+.btn:hover{filter:brightness(1.08)}
+.dice{display:flex;align-items:center;gap:10px;margin-top:1.3rem;min-height:84px}
+.die{flex:none;width:84px;height:84px;border-radius:14px;display:grid;place-items:center;font-weight:700;font-size:.95rem;background:var(--bone);color:var(--ink)}
+.die.value{background:#c5303a;color:#fff;font-weight:800;font-size:2.2rem}
+.dice.rolling .die{animation:shake .16s linear infinite}
+@keyframes shake{25%{transform:rotate(-9deg) translateY(-3px)}75%{transform:rotate(9deg) translateY(3px)}}
+
+footer{background:var(--orange)}
+footer .links{margin-bottom:2.6rem}
+footer h2+p{margin-top:.8rem;font-size:1.15rem}
+.credits{font-size:.92rem;max-width:80ch}
+
+@media (max-width:820px){
+  .hero-grid,.head,.row,.row.flip,.play{grid-template-columns:minmax(0,1fr)}
+  .row.flip>:first-child{order:0}
+  .three,.loop,.more .pair{grid-template-columns:minmax(0,1fr)}
+  .loop>div{padding-inline:0}
+  .lead{max-width:48ch}
+  .net{margin-inline:auto;width:100%}
+}
+@media (max-width:480px){.tile span{left:6px;bottom:6px;padding:.2rem .5rem;font-size:.74rem}.face{padding:.45rem .5rem}.face b{font-size:.96rem}.face .mod{font-size:.8rem}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" id="lang-vi" lang="vi" aria-pressed="false">Tiếng Việt</button>
+    <button type="button" id="lang-en" lang="en" aria-pressed="true">English</button>
+  </div>
+  <div class="hero-grid">
+    <div>
+      <h1 data-vi="Tống Duy Nam">Tong Duy Nam</h1>
+      <p class="lead" data-vi="Game designer có nền tảng Unity, sống ở Hà Nội. Tôi thiết kế game mobile, dựng thành bản chơi được, rồi chỉnh những chỗ chơi chưa thấy hay.">Game designer with a Unity background, based in Hanoi. I design mobile games, build them to a playable state, then tune what does not feel right.</p>
+      <ul class="links">
+        <li><a href="mailto:tdn22k4@gmail.com">tdn22k4@gmail.com</a></li>
+        <li><a href="https://www.linkedin.com/in/namtd04">LinkedIn</a></li>
+        <li><a href="https://github.com/nomidevc">GitHub</a></li>
+      </ul>
+    </div>
+    <nav class="tiles" aria-label="Projects" data-vi-label="Các dự án">
+      <a class="tile" href="#ragdoll"><video muted loop playsinline preload="none" poster="img/fish-slap.webp" src="video/fish-slap.mp4" width="640" height="360" aria-hidden="true"></video><span>Ragdoll Chase</span></a>
+      <a class="tile" href="#throw-food"><video muted loop playsinline preload="none" poster="img/tfa-throw.webp" src="video/tfa-throw.mp4" width="960" height="540" aria-hidden="true"></video><span>Throw Food for Pets</span></a>
+      <a class="tile" href="#race-for-eggs"><video muted loop playsinline preload="none" poster="img/rfe-race.webp" src="video/rfe-race.mp4" width="960" height="540" aria-hidden="true"></video><span>Race for Eggs</span></a>
+      <a class="tile" href="#dice"><img src="img/crypt-lord.webp" width="1280" height="720" alt=""><span>Dice And Fight</span></a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="band studio">
+  <div class="head">
+    <h2 data-vi="Làm tại Funita Game Studio">Made at Funita Game Studio</h2>
+    <div>
+      <p data-vi="Tôi là thực tập sinh Unity Developer từ tháng 7 đến tháng 12 năm 2026. Studio chuyển các thể loại đang hot trên Roblox sang mobile, nên ý tưởng gốc đến từ những game có sẵn.">I was a Unity developer intern from July to December 2026. The studio adapts trending Roblox genres for mobile, so the core ideas come from existing games.</p>
+      <p data-vi="Việc của tôi là tìm xem mỗi game vui ở chỗ nào, viết tài liệu thiết kế, dựng game trong Unity bằng công cụ AI và sửa những chỗ chơi chưa ổn. Đội 2D và 3D của studio làm phần hình ảnh.">My job was to work out why each one was fun, write the design document, build it in Unity with AI tools, and fix what did not feel right in play. The studio's 2D and 3D teams made the art.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="ragdoll">
+  <div class="head">
+    <h2>Ragdoll Chase</h2>
+    <p class="state" data-vi="Sandbox vật lý với zombie. Hiện là một chế độ trong game khác.">Physics sandbox with zombies. Now a mode inside another game.</p>
+  </div>
+  <div class="loop">
+    <figure><video muted loop playsinline preload="none" poster="img/tl-fight.webp" src="video/tl-fight.mp4" width="960" height="540" aria-label="The player fights a group of zombies with a bat, reaches a combo of three and completes a mission" data-vi-label="Người chơi dùng gậy đánh một nhóm zombie, đạt combo 3 và xong một nhiệm vụ"></video><figcaption><b data-vi="1. Đánh">1. Fight</b> <span data-vi="Zombie kéo tới liên tục. Đánh gục nhiều con liền nhau để ăn combo và nhận tiền nhiệm vụ.">Zombies keep coming. Knock them out in a row for combos and mission cash.</span></figcaption></figure>
+    <figure><video muted loop playsinline preload="none" poster="img/tl-fan.webp" src="video/tl-fan.mp4" width="960" height="540" aria-label="A giant fan switches on and blows a group of zombies across the map" data-vi-label="Quạt khổng lồ bật lên và thổi bay một đám zombie qua bản đồ"></video><figcaption><b data-vi="2. Dùng bẫy">2. Use the map</b> <span data-vi="Hoặc để bản đồ ra tay: bấm một nút, quạt khổng lồ thổi bay cả đám.">Or let the map do the work: one button, and the giant fan clears the whole group.</span></figcaption></figure>
+    <figure><video muted loop playsinline preload="none" poster="img/tl-shop.webp" src="video/tl-shop.mp4" width="960" height="540" aria-label="The player buys a laser gun from the Tools menu and sets a group of zombies on fire" data-vi-label="Người chơi mua súng laser trong bảng Tools rồi đốt cháy một đám zombie"></video><figcaption><b data-vi="3. Mua đồ chơi mới">3. Buy a new toy</b> <span data-vi="Dùng tiền mua món đồ mới rồi đem thử ngay lên đám zombie kế tiếp.">Spend the cash on a new tool and try it on the next zombies.</span></figcaption></figure>
+    <div>
+      <h3 data-vi="Zombie chừa chỗ cho bạn nghịch">Zombies that leave you room to play</h3>
+      <p data-vi="Game sandbox cần khoảng trống để thử đồ chơi, mà zombie lúc nào cũng đuổi thì lấy mất khoảng trống đó. Qua nhiều lần chơi thử, tôi chỉnh để chúng chỉ lảng vảng về phía bạn, không bu kín lấy bạn.">A sandbox needs space to try things, and zombies that always chase take that space away. Over several playtests I changed them to drift in your direction without crowding you.</p>
+    </div>
+  </div>
+  <h3 class="toys" data-vi="Vài món trong 38 món đồ chơi">A few of the 38 tools</h3>
+  <div class="three">
+    <figure><video muted loop playsinline preload="none" poster="img/giant-hammer.webp" src="video/giant-hammer.mp4" width="640" height="360" aria-label="A giant hammer knocks four zombies away" data-vi-label="Búa khổng lồ đánh bay bốn zombie"></video><figcaption data-vi="Búa khổng lồ">Giant Hammer</figcaption></figure>
+    <figure><video muted loop playsinline preload="none" poster="img/portal-gun.webp" src="video/portal-gun.mp4" width="640" height="360" aria-label="The player jumps into a blue portal and comes out of an orange one" data-vi-label="Người chơi nhảy vào cổng xanh và ra ở cổng cam"></video><figcaption data-vi="Súng cổng dịch chuyển">Portal Gun</figcaption></figure>
+    <figure><video muted loop playsinline preload="none" poster="img/bubble-gun.webp" src="video/bubble-gun.mp4" width="640" height="360" aria-label="A zombie floats away inside a bubble" data-vi-label="Zombie bị bong bóng cuốn bay lên"></video><figcaption data-vi="Súng bong bóng">Bubble Gun</figcaption></figure>
+  </div>
+  <div class="row">
+    <img loading="lazy" src="img/limb-damage.webp" width="720" height="540" alt="A zombie seen from behind. Its damaged hand is outlined in red and its head in yellow." data-vi-alt="Zombie nhìn từ phía sau. Bàn tay bị thương có viền đỏ, đầu có viền vàng.">
+    <div>
+      <h3 data-vi="Nhìn là biết chỗ nào sắp gãy">You can see what is about to break</h3>
+      <p data-vi="Viền của từng bộ phận chuyển dần sang đỏ khi nó yếu đi, nên người chơi thấy được tay hay chân nào sắp rời ra.">The outline on each body part shifts toward red as it weakens, so players can see which arm or leg is about to give way.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band grass" id="throw-food">
+  <div class="head">
+    <h2>Throw Food for Pets</h2>
+    <p class="state" data-vi="Ném đồ ăn, bắt thú và sưu tầm. Hiện là một chế độ trong game khác.">Throw food, catch pets, build a collection. Now a mode inside another game.</p>
+  </div>
+  <div class="loop">
+    <figure><video muted loop playsinline preload="none" poster="img/tfa-train.webp" src="video/tfa-train.mp4" width="960" height="540" aria-label="The player trains on a pull-up bar, hits the timing bar for double XP and levels up" data-vi-label="Người chơi tập xà đơn, canh trúng thanh nhịp để được gấp đôi XP rồi lên cấp"></video><figcaption><b data-vi="1. Tập luyện">1. Train</b> <span data-vi="Bấm khi mũi tên vào vùng vàng để nhận gấp đôi XP. Mỗi cấp cộng thêm lực ném.">Tap when the arrow reaches the yellow zone to double your XP. Every level adds throw power.</span></figcaption></figure>
+    <figure><video muted loop playsinline preload="none" poster="img/tfa-throw.webp" src="video/tfa-throw.mp4" width="960" height="540" aria-label="The player stops a power gauge on Perfect and the food flies down a long lane" data-vi-label="Người chơi dừng thanh lực ở mức Perfect và đồ ăn bay dọc một đường dài"></video><figcaption><b data-vi="2. Ném">2. Throw</b> <span data-vi="Dừng mũi tên ở vùng đỏ để có cú ném hoàn hảo. Khu càng xa thú càng xịn.">Stop the arrow in the red for a perfect throw. Zones farther away have better pets.</span></figcaption></figure>
+    <figure><video muted loop playsinline preload="none" poster="img/tfa-carry.webp" src="video/tfa-carry.mp4" width="960" height="540" aria-label="A new pet card appears, then the player carries the pet back and drops it into the pen" data-vi-label="Thẻ thú mới hiện ra, rồi người chơi bế thú về và thả vào chuồng"></video><figcaption><b data-vi="3. Đưa thú về">3. Bring it home</b> <span data-vi="Một con thú tới ăn và thành thú của bạn. Về chuồng, nó kiếm tiền để mua đồ ăn và nâng cấp chỗ tập.">A pet comes for the food and it is yours. In the pen, it earns cash for better food and training.</span></figcaption></figure>
+    <div>
+      <h3 data-vi="Tự tay bế thú về chuồng">Carry the new pet home yourself</h3>
+      <p data-vi="Trước đây thú mới tự động được trang bị, nên bắt được cũng như chẳng có gì xảy ra. Tôi đổi lại: bạn bế nó về rồi tự thả vào chuồng.">New pets used to equip themselves, and catching one felt like nothing had happened. I changed it so you pick the pet up, carry it back and drop it into its pen.</p>
+      <h3 style="margin-top:2rem" data-vi="Nới lỏng thanh canh nhịp">A more forgiving timing bar</h3>
+      <p data-vi="Sau khi chơi thử, tôi làm thanh canh nhịp dễ trúng hơn, tăng thu nhập đầu game, chỉnh lại lượng XP và giá vật phẩm.">After playtests I made the bar easier to hit, raised early income, and rebalanced training XP and item prices.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="race-for-eggs">
+  <div class="head">
+    <h2>Race for Eggs</h2>
+    <p class="state" data-vi="Đua, thắng trứng, ấp thú. Đã phát hành trên App Store, sau đó được thay bằng game khác.">Race, win eggs, hatch pets. Released on the App Store, later replaced by another game.</p>
+  </div>
+  <div class="loop">
+    <figure><video muted loop playsinline preload="none" poster="img/rfe-train.webp" src="video/rfe-train.mp4" width="960" height="540" aria-label="The player lifts weights in their base while the Speed number climbs" data-vi-label="Người chơi nâng tạ ở căn cứ, chỉ số Speed tăng dần"></video><figcaption><b data-vi="1. Tập luyện">1. Train</b> <span data-vi="Nâng tạ để tăng chỉ số Speed. Bấm kịp nút x2 để được tăng tốc tập một lúc.">Lift weights to grow your Speed. Catch the x2 button for a short boost.</span></figcaption></figure>
+    <figure><video muted loop playsinline preload="none" poster="img/rfe-race.webp" src="video/rfe-race.mp4" width="960" height="540" aria-label="The player overtakes animals on a running track and finishes second" data-vi-label="Người chơi vượt các con thú trên đường chạy và về nhì"></video><figcaption><b data-vi="2. Đua">2. Race</b> <span data-vi="Bấm liên tục để giữ tốc độ và vượt các con thú. Thứ hạng quyết định quả trứng bạn nhận.">Tap fast to hold your pace and overtake the animals. Your rank decides the egg.</span></figcaption></figure>
+    <figure><video muted loop playsinline preload="none" poster="img/rfe-hatch.webp" src="video/rfe-hatch.mp4" width="960" height="540" aria-label="The player places an egg in a nest and a tiger hatches" data-vi-label="Người chơi đặt trứng vào ổ và một con hổ nở ra"></video><figcaption><b data-vi="3. Ấp trứng">3. Hatch</b> <span data-vi="Đặt trứng vào ổ. Thú mới nở kiếm tiền cho lần nâng cấp sau.">Put the egg in a nest. The new pet earns cash for the next upgrade.</span></figcaption></figure>
+    <div>
+      <h3 data-vi="Số tập luyện tăng khổng lồ, cảm giác đua thì không">Huge training numbers, steady race feel</h3>
+      <p data-vi="Chỉ số tập luyện tăng rất lớn, nên tôi tách nó khỏi cảm giác tốc độ: trên đường đua, tốc độ chỉ nằm trong một khoảng nhỏ, bạn bấm liên tục để giữ và mất dần khi dừng.">Training numbers grow very large, so I kept them apart from how fast the race feels: on the track, speed stays in a small range that you hold up by tapping and lose when you stop.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band more">
+  <h2 data-vi="Các game khác ở studio">More from the studio</h2>
+  <div class="pair">
+    <article>
+      <h3>Throw a Seed</h3>
+      <p class="state" data-vi="Bản thử nghiệm, chưa phát hành.">Prototype, not released.</p>
+      <p data-vi="Ban đầu tôi định cho trồng cây ở vị trí cố định, rồi bỏ, vì tự do sắp xếp khu vườn chính là chỗ vui của game gốc. Tôi cũng bỏ chỉ số May mắn vì khó hiểu, và cho người chơi mạnh giới hạn lực ném để các vùng gần vẫn có ích.">I first planned fixed planting spots, then dropped them: arranging the garden freely was what made the original fun. I also cut the Luck stat because it was hard to understand, and let strong players limit their throw so nearby zones stay useful.</p>
+    </article>
+    <article>
+      <h3 data-vi="Game tiệc tùng nhiều người chơi">Multiplayer party game</h3>
+      <p class="state" data-vi="Làm theo nhóm, chưa phát hành.">Built by a team, not released.</p>
+      <p data-vi="Tôi lập danh mục 47 thế giới của game tham khảo, rồi dựng 10 thế giới minigame trên phần lõi nhiều người chơi của nhóm. Một màn trốn robot khổng lồ quá dễ và nhạt, nên tôi thêm đòn giẫm và tia laser, đồng thời đổi bị loại ngay thành phát bắn có thể né.">I catalogued 47 worlds of the reference game, then built 10 minigame worlds on the team's multiplayer core. One, about hiding from a giant robot, was too easy and dull, so I gave the robot stomps and lasers and replaced instant elimination with a shot you can dodge.</p>
+    </article>
+  </div>
+</section>
+
+<section class="band night" id="dice">
+  <div class="head">
+    <h2>Dice And Fight</h2>
+    <div>
+      <p class="state" data-vi="Dự án cá nhân, đang phát triển từ tháng 11 năm 2026.">Personal project, in development since November 2026.</p>
+      <p data-vi="Game roguelike đi hầm ngục, trong đó bộ bài của bạn là một viên xúc xắc. Tôi lo ý tưởng, luật chơi và định hướng; bản thử trận đấu được làm trên Unity 6 bằng công cụ AI.">A dungeon roguelike where your deck is a die. The concept, rules and direction are mine; the combat prototype is built in Unity 6 with AI tools.</p>
+    </div>
+  </div>
+  <img loading="lazy" src="img/rats.webp" width="1280" height="720" alt="Combat prototype: a knight has rolled Slash and 2 against three sewer rats. Each rat shows its own rolled action above its head." data-vi-alt="Bản thử trận đấu: hiệp sĩ đổ ra Chém và 2 trước ba con chuột cống. Mỗi con chuột hiện sẵn hành động đã đổ trên đầu.">
+
+  <div class="play">
+    <div class="net" id="net" role="group" aria-label="Unfolded action die. Pick two faces to swap their cards." data-vi-label="Hình trải của viên xúc xắc hành động. Chọn hai mặt để đổi thẻ."></div>
+    <div>
+      <h3 data-vi="Chơi thử: cùng sáu thẻ, từ +1 đến +9">Try it: the same six cards, from +1 to +9</h3>
+      <p data-vi="Mỗi lượt bạn đổ hai viên: một viên chọn thẻ hành động, viên kia quyết định độ mạnh từ 1 đến 6. Nhiều thẻ được cộng điểm tùy theo thẻ nằm kề, nên đổi chỗ một thẻ có khi lợi hơn thay thẻ mới. Đây là luật thật trong bản thử.">Each turn you roll two dice: one picks an action card, the other sets its strength from 1 to 6. Many cards score from the cards next to them, so moving one can be worth more than replacing it. These are the real rules from the prototype.</p>
+      <div class="score"><strong id="score">+0</strong><span id="best"></span></div>
+      <div class="meter" aria-hidden="true"><i id="bar"></i></div>
+      <p id="info" aria-live="polite"></p>
+      <div class="buttons">
+        <button class="btn" id="roll" type="button" data-vi="Đổ cả hai viên">Roll both dice</button>
+        <button class="btn quiet" id="reset" type="button" data-vi="Xếp lại từ đầu">Reset layout</button>
+      </div>
+      <div class="dice" id="dice-out">
+        <div class="die" id="d-action" aria-hidden="true">?</div>
+        <div class="die value" id="d-value" aria-hidden="true">?</div>
+        <span id="result" aria-live="polite"></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+    <img loading="lazy" src="img/slash.webp" width="1280" height="720" alt="The knight slashes a rat for 2 damage while the other two rats still show their planned attacks." data-vi-alt="Hiệp sĩ chém một con chuột mất 2 máu, hai con còn lại vẫn hiện đòn sắp đánh.">
+    <div>
+      <h3 data-vi="Địch đổ trước, bạn ra tay trước">Enemies roll first, you act first</h3>
+      <p data-vi="Địch đổ xúc xắc đầu vòng và hiện kết quả trên đầu, nhưng chưa đánh. Bạn thấy trước mối nguy, đổ viên của mình rồi ra tay trước. May rủi còn lại nằm ở những viên xúc xắc do chính bạn xây.">Enemies roll at the start of the round and show the result above their heads, but wait. You see the threat, roll your own dice and act before they do. The luck that remains is in the dice you built.</p>
+    </div>
+  </div>
+  <div class="row flip">
+    <img loading="lazy" src="img/crypt-lord.webp" width="1280" height="720" alt="Crypt Lord boss with 80 health, planning a Slash for 4." data-vi-alt="Boss Chúa tể Hầm mộ có 80 máu, sắp chém 4 sát thương.">
+    <div>
+      <h3 data-vi="Boss biết trước, nhưng chỉ một nửa">A boss you can plan for, up to a point</h3>
+      <p data-vi="Bạn thấy boss và xúc xắc của nó từ tầng đầu, nên có mục tiêu để xây bộ. Tôi lo biết hết thì quá dễ, nên khi còn nửa máu, boss đổi sang một bộ xúc xắc mới, chọn ngẫu nhiên từ hai bộ. Bộ xây chỉ để đối phó pha một sẽ gặp khó.">You see the boss and its dice from the first floor, so a run has a goal. I worried that knowing everything made it too easy, so at half health the boss swaps to a new set of dice, picked at random from two. A build that only answers phase one gets caught.</p>
+    </div>
+  </div>
+  <div class="row">
+    <div class="two">
+      <img loading="lazy" src="img/greybox.webp" width="1920" height="1080" alt="First playable version, with capsules in place of characters." data-vi-alt="Bản chơi được đầu tiên, dùng khối con nhộng thay cho nhân vật.">
+      <img loading="lazy" src="img/rats.webp" width="1280" height="720" alt="The same fight with characters and a dungeon." data-vi-alt="Cùng trận đấu đó khi đã có nhân vật và hầm ngục.">
+    </div>
+    <div>
+      <h3 data-vi="Dồn vào một mặt là đánh cược">Stacking one face is a gamble</h3>
+      <p data-vi="Tôi từng lo người chơi sẽ dồn hết nâng cấp vào mặt 6. Rồi tôi nhận ra xúc xắc tự cân bằng: mặt đó chỉ ra một trên sáu lần, các lần khác vẫn yếu. Vì vậy mỗi mặt nhận tối đa ba nâng cấp, còn chơi chắc hay chơi liều là do bạn chọn.">I worried players would put every upgrade on the 6. Then I realised the die pushes back by itself: that face comes up one roll in six, and every other roll stays weak. So each face takes up to three upgrades, and players choose between steady and risky.</p>
+      <p data-vi="Tiếp theo là bản đồ rẽ nhánh, phần thưởng, cửa hàng và bản Android để đưa người chơi thử.">Next come the branching map, rewards, the shop and an Android build to put in front of players.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band">
+  <h2 data-vi="Liên hệ">Get in touch</h2>
+  <p data-vi="Tôi đang tìm vị trí thực tập Game Designer tại Hà Nội.">I am looking for a Game Designer internship in Hanoi.</p>
+  <ul class="links">
+    <li><a href="mailto:tdn22k4@gmail.com">tdn22k4@gmail.com</a></li>
+    <li><a href="https://www.linkedin.com/in/namtd04">LinkedIn</a></li>
+    <li><a href="https://github.com/nomidevc">GitHub</a></li>
+  </ul>
+  <p class="credits" data-vi="Ragdoll Chase, Throw Food for Pets và Race for Eggs thuộc Funita Game Studio. Dice And Fight dùng nhân vật và hầm ngục của Kay Lousberg (KayKit, CC0), biểu tượng của Lorc, Delapouite và sbed từ game-icons.net (CC BY 3.0). Phông chữ: Be Vietnam Pro (OFL).">Ragdoll Chase, Throw Food for Pets and Race for Eggs belong to Funita Game Studio. Dice And Fight uses characters and dungeon models by Kay Lousberg (KayKit, CC0) and icons by Lorc, Delapouite and sbed from game-icons.net (CC BY 3.0). Typeface: Be Vietnam Pro (OFL).</p>
+</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+
+// Text of the placement puzzle. Vietnamese names come from the game's own string table.
+const TEXT = {
+  en: {
+    title:'Tong Duy Nam, Game Designer',
+    hint:'Pick a card to read it, then pick another face to swap them.',
+    next:' Now pick the face to swap it with.',
+    plain:'no modifier, but it still counts as a neighbour.',
+    none:'No modifier', join:' with ',
+    solved:'Solved. Only 6 of the 720 possible layouts get this far. The obvious move, Centerpiece in the centre, stops at +8.',
+    best:m => `total bonus, best possible +${m}`, top:'total bonus. That is the best possible.',
+    idle:'Roll to see your layout at work.',
+    label:(c, m, n) => `${c}, ${m}, bonus plus ${n}`,
+    result:(c, v, n, verb) => `${c}: ${v} rolled${n ? ` + ${n} from placement` : ''} = ${v + n} ${verb}.`,
+    card:{Guard:'Guard', Slash:'Slash', Bandage:'Bandage'},
+    mod:{'Kinship':['Kinship','+1 for each neighbour of the same type.'], 'Lone Wolf':['Lone Wolf','+3 if no neighbour shares its type.'],
+         'Centerpiece':['Centerpiece','+2 on the centre face.'], 'Banner':['Banner','gives each neighbour +1.']},
+    verb:{Attack:'damage', Defence:'block', Heal:'health restored'}
+  },
+  vi: {
+    title:'Tống Duy Nam, Game Designer',
+    hint:'Chọn một thẻ để đọc, rồi chọn mặt khác để đổi chỗ.',
+    next:' Giờ chọn mặt muốn đổi chỗ.',
+    plain:'không có hiệu ứng, nhưng vẫn được tính là thẻ kề.',
+    none:'Không hiệu ứng', join:' có ',
+    solved:'Đúng rồi. Chỉ 6 trong 720 cách xếp đạt mức này. Cách dễ nghĩ tới nhất, đặt Trung tâm vào giữa, chỉ được +8.',
+    best:m => `tổng điểm cộng, tốt nhất là +${m}`, top:'tổng điểm cộng. Không thể cao hơn nữa.',
+    idle:'Đổ thử để xem cách xếp của bạn.',
+    label:(c, m, n) => `${c}, ${m}, cộng ${n}`,
+    result:(c, v, n, verb) => `${c}: đổ ra ${v}${n ? ` + ${n} nhờ vị trí` : ''} = ${v + n} ${verb}.`,
+    card:{Guard:'Đỡ', Slash:'Chém', Bandage:'Băng bó'},
+    mod:{'Kinship':['Đồng đội','+1 cho mỗi thẻ kề cùng loại.'], 'Lone Wolf':['Đơn độc','+3 nếu không có thẻ kề nào cùng loại.'],
+         'Centerpiece':['Trung tâm','+2 nếu nằm ở mặt giữa.'], 'Banner':['Cờ hiệu','mỗi thẻ kề được +1.']},
+    verb:{Attack:'sát thương', Defence:'giáp', Heal:'máu hồi'}
+  }
+};
+let lang = 'en', t = TEXT.en;
+
+// Placement rules copied from the Unity prototype (DieLayout, Affixes, ActionResolver).
+const NEAR = [[2],[2],[0,1,3,4],[2],[2,5],[4]];
+const START = [
+  {name:'Guard',   type:'Defence', mod:null},
+  {name:'Slash',   type:'Attack',  mod:'Kinship'},
+  {name:'Guard',   type:'Defence', mod:'Lone Wolf'},
+  {name:'Bandage', type:'Heal',    mod:'Centerpiece'},
+  {name:'Slash',   type:'Attack',  mod:null},
+  {name:'Slash',   type:'Attack',  mod:'Banner'}
+];
+let die = START.slice(), picked = null, touched = false, timer = null, last = null;
+
+function bonus(d, i){
+  const same = NEAR[i].filter(j => d[j].type === d[i].type).length;
+  const own = {'Kinship':same, 'Lone Wolf':same ? 0 : 3, 'Centerpiece':i === 2 ? 2 : 0}[d[i].mod] || 0;
+  return own + NEAR[i].filter(j => d[j].mod === 'Banner').length;
+}
+const total = d => d.reduce((s, _, i) => s + bonus(d, i), 0);
+function best(cards){
+  let top = 0;
+  (function go(left, d){
+    if (!left.length) { top = Math.max(top, total(d)); return; }
+    left.forEach((c, k) => go(left.filter((_, n) => n !== k), d.concat(c)));
+  })(cards, []);
+  return top;
+}
+const MAX = best(START);
+
+const faces = START.map((_, i) => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'face'; b.dataset.slot = i;
+  b.addEventListener('click', () => pick(i));
+  $('net').append(b);
+  return b;
+});
+
+function draw(){
+  faces.forEach((b, i) => {
+    const c = die[i], n = bonus(die, i), name = t.card[c.name], mod = c.mod ? t.mod[c.mod][0] : t.none;
+    b.dataset.type = c.type;
+    b.innerHTML = `<b>${name}</b><span class="mod">${mod}</span><span class="plus">${n ? '+' + n : ''}</span>`;
+    b.setAttribute('aria-pressed', picked === i);
+    b.setAttribute('aria-label', t.label(name, mod, n));
+    b.classList.toggle('near', picked !== null && NEAR[picked].includes(i));
+    b.classList.toggle('hit', !!last && last.slot === i);
+  });
+  const sum = total(die);
+  $('score').textContent = '+' + sum;
+  $('best').textContent = sum === MAX ? t.top : t.best(MAX);
+  $('bar').style.transform = `scaleX(${sum / MAX})`;
+  if (picked !== null) {
+    const c = die[picked], name = t.card[c.name];
+    $('info').textContent = (c.mod ? `${name}${t.join}${t.mod[c.mod][0]}: ${t.mod[c.mod][1]}` : `${name}: ${t.plain}`) + t.next;
+  } else $('info').textContent = touched && sum === MAX ? t.solved : t.hint;
+  if (!timer) {
+    $('d-action').textContent = last ? t.card[last.card.name] : '?';
+    $('d-value').textContent = last ? last.value : '?';
+    $('result').textContent = last ? t.result(t.card[last.card.name], last.value, last.bonus, t.verb[last.card.type]) : t.idle;
+  }
+}
+function pick(i){
+  last = null; touched = true;
+  if (picked === null) picked = i;
+  else { [die[picked], die[i]] = [die[i], die[picked]]; picked = null; }
+  draw();
+}
+$('reset').addEventListener('click', () => { die = START.slice(); picked = last = null; draw(); });
+$('roll').addEventListener('click', () => {
+  if (timer) return;
+  picked = last = null;
+  const slot = Math.floor(Math.random() * 6), value = 1 + Math.floor(Math.random() * 6);
+  $('dice-out').classList.add('rolling');
+  $('result').textContent = '';
+  timer = setTimeout(() => {
+    timer = null;
+    $('dice-out').classList.remove('rolling');
+    last = {slot, value, card:die[slot], bonus:bonus(die, slot)};
+    draw();
+  }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 550);
+  draw();
+});
+
+// Language: ?lang= wins, then the visitor's last choice, then the browser language.
+const texts = [...document.querySelectorAll('[data-vi]')].map(el => [el, el.textContent, el.dataset.vi]);
+const attrs = [['data-vi-alt','alt'],['data-vi-label','aria-label']].flatMap(([from, to]) =>
+  [...document.querySelectorAll(`[${from}]`)].map(el => [el, to, el.getAttribute(to), el.getAttribute(from)]));
+function setLang(l){
+  lang = l; t = TEXT[l];
+  document.documentElement.lang = l;
+  document.title = t.title;
+  texts.forEach(([el, en, vi]) => { el.textContent = l === 'vi' ? vi : en; });
+  attrs.forEach(([el, to, en, vi]) => el.setAttribute(to, l === 'vi' ? vi : en));
+  $('lang-vi').setAttribute('aria-pressed', l === 'vi');
+  $('lang-en').setAttribute('aria-pressed', l === 'en');
+  draw();
+}
+let saved = null;
+try { saved = localStorage.getItem('lang'); } catch {}
+const asked = new URLSearchParams(location.search).get('lang') || saved || navigator.language || 'en';
+setLang(asked.toLowerCase().startsWith('vi') ? 'vi' : 'en');
+['vi','en'].forEach(l => $('lang-' + l).addEventListener('click', () => {
+  setLang(l);
+  try { localStorage.setItem('lang', l); } catch {}
+}));
+
+// Clips play only while visible, and not at all for visitors who asked for less motion.
+const clips = document.querySelectorAll('video');
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  clips.forEach(v => { if (!v.closest('a')) v.controls = true; });
+} else {
+  const watch = new IntersectionObserver(list => list.forEach(e => {
+    if (e.isIntersecting) e.target.play().catch(() => {}); else e.target.pause();
+  }), {threshold:.25});
+  clips.forEach(v => watch.observe(v));
+}
+</script>
+</body>
+</html>
